@@ -6,7 +6,17 @@
 @media(max-width:680px){.layout{display:block}.side{height:auto;position:relative;padding:15px 17px;border-right:0;border-bottom:1px solid var(--line)}.challenge,.sidefoot{display:none}.nav{display:flex;overflow:auto;margin-top:14px}.nav a{white-space:nowrap;padding:8px 10px;font-size:11px}.main{padding:22px 14px 40px}.h1{font-size:23px}.status{font-size:9px}.grid{gap:8px}.card{padding:13px}.metric{font-size:24px}.threecol{grid-template-columns:1fr}.healthgrid{grid-template-columns:repeat(2,1fr)}.mobilelink{display:inline-block}.top{align-items:flex-start}}
 </style></head><body><div class="layout">
 <aside class="side"><div class="logo">COAST 555</div><div class="sub">PERFORMANCE PLATFORM</div><div class="challenge"><small>JOUW UITDAGING</small><b>555 KM</b><small>12 JUNI 2027 · 26 UUR</small></div><nav class="nav"><a class="active" href="#overview">◫ &nbsp;Overzicht</a><a href="#performance">⌁ &nbsp;Prestaties</a><a href="#training">▥ &nbsp;Training</a><a href="#recovery">♡ &nbsp;Herstel</a><a href="#activities">↗ &nbsp;Activiteiten</a></nav><div class="sidefoot">COAST 555 · V0.5<br>Persoonlijk sportplatform<br>Garmin Connect nog niet gekoppeld</div></aside>
-<main class="main"><div class="top" id="overview"><div><div class="eyebrow">PERSOONLIJK PERFORMANCE CENTER</div><div class="h1">Goedemorgen, Gerrie</div><div class="muted">Jouw prestaties, trainingsbelasting en herstel op één plek.</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="status">● DEMO / NOG GEEN GARMIN-DATA</div><a class="appback" href="./index.html">← Terug naar app</a></div></div>
+<main class="main"><section class="card" id="cloudAccount" style="border-color:#49624e">
+<div class="section" style="margin-top:0"><h2>COAST 555 Cloud Sync</h2><span class="pill" id="cloudState">NIET AANGEMELD</span></div>
+<p class="note">Gebruik hetzelfde account als in de app. Je dashboard haalt je activiteiten uit dezelfde beveiligde database.</p>
+<div id="cloudSignedOut">
+<label>E-mailadres</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="jouw@email.nl">
+<label>Wachtwoord</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Minimaal 8 tekens">
+<div class="row"><button class="action" id="cloudLogin" type="button">Inloggen</button><button class="secondary" id="cloudSignup" type="button">Account aanmaken</button></div>
+</div>
+<div id="cloudSignedIn" hidden><div class="note" id="cloudUser"></div><div class="row"><button class="action" id="cloudSync" type="button">Nu synchroniseren</button><button class="secondary" id="cloudLogout" type="button">Uitloggen</button></div></div>
+<p class="note" id="cloudMessage" aria-live="polite"></p>
+</section><div class="top" id="overview"><div><div class="eyebrow">PERSOONLIJK PERFORMANCE CENTER</div><div class="h1">Goedemorgen, Gerrie</div><div class="muted">Jouw prestaties, trainingsbelasting en herstel op één plek.</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="status">● DEMO / NOG GEEN GARMIN-DATA</div><a class="appback" href="./index.html">← Terug naar app</a></div></div>
 <div class="grid">
 <div class="card"><div class="metriclabel">TOTALE AFSTAND</div><div class="metric" id="totalKm">— <span class="unit">km</span></div><div class="delta">Op basis van lokaal geregistreerde ritten</div></div>
 <div class="card"><div class="metriclabel">TOTALE FIETSTIJD</div><div class="metric" id="totalHours">— <span class="unit">uur</span></div><div class="delta">Alle geïmporteerde activiteiten</div></div>
@@ -31,4 +41,42 @@ const fmt=n=>Number(n||0).toLocaleString('nl-NL',{maximumFractionDigits:1});
 function render(){const a=readActivities().slice().sort((x,y)=>String(y.date).localeCompare(String(x.date)));const km=a.reduce((s,x)=>s+(+x.km||0),0),mins=a.reduce((s,x)=>s+(+x.minutes||0),0);document.getElementById('totalKm').innerHTML=fmt(km)+' <span class="unit">km</span>';document.getElementById('totalHours').innerHTML=fmt(mins/60)+' <span class="unit">uur</span>';document.getElementById('activityCount').textContent=a.length;document.getElementById('avgKm').innerHTML=fmt(a.length?km/a.length:0)+' <span class="unit">km / rit</span>';document.getElementById('activityRows').innerHTML=a.length?a.slice(0,12).map(x=>'<tr><td>'+x.date+'</td><td>'+String(x.name||'Fietstraining').replace(/[<>&]/g,'')+'</td><td>'+fmt(x.km)+' km</td><td>'+fmt(x.minutes/60)+' u</td><td>'+(x.hr?x.hr+' bpm':'—')+'</td><td>'+(x.power?x.power+' W':'—')+'</td></tr>').join(''):'<tr><td colspan="6" class="muted">Nog geen activiteiten opgeslagen.</td></tr>';document.getElementById('distanceChart').innerHTML=a.length?chart(a,'km','km'):'<div><b>Nog geen ritgegevens</b>Voeg activiteiten toe via de COAST 555 app om je grafiek te vullen.</div>';document.getElementById('volumeChart').innerHTML=a.length?chart(a,'minutes','uur'):'<div><b>Wacht op activiteiten</b>Na import verschijnen hier je trainingsuren.</div>'}
 function chart(items,key,label){const now=new Date(),weeks=[];for(let i=11;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i*7);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));const end=new Date(d);end.setDate(end.getDate()+7);const val=items.filter(a=>{const t=new Date(a.date+'T12:00:00');return t>=d&&t<end}).reduce((s,a)=>s+(+a[key]||0),0);weeks.push({label:(d.getDate()+'/'+(d.getMonth()+1)),value:key==='minutes'?val/60:val})}const max=Math.max(1,...weeks.map(x=>x.value));return '<div class="bars">'+weeks.map(w=>'<div class="barcol"><div class="bar" style="height:'+Math.max(3,w.value/max*125)+'px;background:'+(w.value?'#c8ed70':'#30434e')+'"></div><small>'+w.label+'</small></div>').join('')+'</div>'}
 render();window.addEventListener('storage',render);
-</script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const SUPABASE_URL="https://yusuxeqbsukpkmkbvnhj.supabase.co";
+const SUPABASE_KEY="sb_publishable_Zd7XFbUfvaXe8WLSqha3xA";
+const cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const el=id=>document.getElementById(id);
+let cloudBusy=false;
+function cloudMessage(t){el('cloudMessage').textContent=t||''}
+function cloudUi(session){const yes=!!session;el('cloudSignedOut').hidden=yes;el('cloudSignedIn').hidden=!yes;el('cloudState').textContent=yes?'AANGEMELD':'NIET AANGEMELD';el('cloudUser').textContent=yes?'Ingelogd als '+session.user.email:''}
+function normalizeLocal(){let changed=false;activities=activities.map(a=>{if(!a.client_id){a.client_id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);changed=true}return a});if(changed)localStorage.setItem('coast555_activities',JSON.stringify(activities))}
+function toRow(a,userId){return {user_id:userId,client_id:a.client_id,activity_date:a.date||new Date().toISOString().slice(0,10),name:a.name||'Fietstraining',sport:a.sport||'cycling',distance_km:Number(a.km)||0,duration_seconds:Math.round((Number(a.minutes)||0)*60),avg_hr:Number(a.hr)||null,avg_power:Number(a.power)||null,source:a.source||'manual',external_id:a.external_id||null,notes:a.notes||null,extra:a.extra||{}}}
+function fromRow(r){return {client_id:r.client_id,date:r.activity_date,name:r.name,km:Number(r.distance_km)||0,minutes:(Number(r.duration_seconds)||0)/60,hr:Number(r.avg_hr)||0,power:Number(r.avg_power)||0,sport:r.sport||'cycling',source:r.source||'manual',external_id:r.external_id||null,notes:r.notes||'',extra:r.extra||{}}}
+async function syncCloud(){
+ if(cloudBusy)return;cloudBusy=true;el('cloudSync').disabled=true;cloudMessage('Synchroniseren…');
+ try{
+  normalizeLocal();
+  const {data:{session},error:se}=await cloudClient.auth.getSession();if(se)throw se;if(!session)throw new Error('Log eerst in.');
+  const {data:remote,error}=await cloudClient.from('activities').select('*').eq('user_id',session.user.id).order('activity_date',{ascending:false});if(error)throw error;
+  const remoteIds=new Set((remote||[]).map(r=>r.client_id));
+  const pending=activities.filter(a=>!remoteIds.has(a.client_id)).map(a=>toRow(a,session.user.id));
+  if(pending.length){const {error:upErr}=await cloudClient.from('activities').upsert(pending,{onConflict:'user_id,client_id'});if(upErr)throw upErr}
+  const {data:all,error:allErr}=await cloudClient.from('activities').select('*').eq('user_id',session.user.id).order('activity_date',{ascending:false});if(allErr)throw allErr;
+  const merged=(all||[]).map(fromRow);localStorage.setItem('coast555_activities',JSON.stringify(merged));activities=merged;render();
+  cloudMessage('Gesynchroniseerd: '+merged.length+' activiteiten in je cloudbibliotheek.');
+ }catch(e){cloudMessage('Synchronisatie niet gelukt: '+(e.message||e))}
+ finally{cloudBusy=false;if(el('cloudSync'))el('cloudSync').disabled=false}
+}
+async function saveCloudAware(){normalizeLocal();localStorage.setItem('coast555_activities',JSON.stringify(activities));render();const {data:{session}}=await cloudClient.auth.getSession();if(session)await syncCloud()}
+el('cloudLogin').addEventListener('click',async()=>{cloudMessage('Inloggen…');const {data,error}=await cloudClient.auth.signInWithPassword({email:el('cloudEmail').value.trim(),password:el('cloudPassword').value});if(error){cloudMessage(error.message);return}cloudUi(data.session);await syncCloud()});
+el('cloudSignup').addEventListener('click',async()=>{cloudMessage('Account aanmaken…');const {data,error}=await cloudClient.auth.signUp({email:el('cloudEmail').value.trim(),password:el('cloudPassword').value,options:{emailRedirectTo:location.origin+location.pathname}});if(error){cloudMessage(error.message);return}if(data.session){cloudUi(data.session);await syncCloud()}else cloudMessage('Account aangemaakt. Controleer je e-mail en bevestig je adres. Log daarna hier in.')});
+el('cloudSync').addEventListener('click',syncCloud);
+el('cloudLogout').addEventListener('click',async()=>{const {error}=await cloudClient.auth.signOut();if(error){cloudMessage(error.message);return}cloudUi(null);cloudMessage('Uitgelogd. Lokale gegevens blijven op dit apparaat staan.')});
+cloudClient.auth.getSession().then(async({data,error})=>{if(error){cloudMessage(error.message);return}cloudUi(data.session);if(data.session)await syncCloud()});
+cloudClient.auth.onAuthStateChange((event,session)=>{cloudUi(session)});
+window.addEventListener('online',()=>cloudClient.auth.getSession().then(({data})=>{if(data.session)syncCloud()}));
+})();
+</script>
+</body></html>
