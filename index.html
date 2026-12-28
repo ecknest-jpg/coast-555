@@ -33,7 +33,17 @@
 <div class="card"><b>Hoe de coach beslist</b><p class="note">De coach combineert meerdaagse HRV-trend, rusthartslag, slaap, Body Battery, stress en recente trainingsbelasting. Eén afwijkende meting leidt niet automatisch tot een rustdag. Je kunt altijd aangeven hoe je je voelt; klachten of ziekte gaan vóór een trainingsadvies.</p></div>
 <div class="card"><b>Garmin Personal API</b><p class="note">Garmin vereist een persoonlijke API-sleutel die je zelf aanmaakt in Garmin Connect Web. Deze wordt uitsluitend als servergeheim opgeslagen. Maak de sleutel nog niet aan totdat de beveiligde backend is ingericht.</p><a href="https://connect.garmin.com/" target="_blank" rel="noopener" style="color:var(--blue)">Open Garmin Connect</a></div>
 </section>
-<section id="data" class="view"><div class="section"><h2>Activiteiten & gegevens</h2><small>DATA-INVOER</small></div><div class="card"><b>Handmatig toevoegen</b><label>Datum</label><input id="dDate" type="date"><label>Naam activiteit</label><input id="dName" value="Fietstraining"><label>Afstand (km)</label><input id="dKm" type="number" min="0" step=".1"><label>Duur (minuten)</label><input id="dMin" type="number" min="1"><label>Gemiddelde hartslag (optioneel)</label><input id="dHr" type="number" min="0"><label>Gemiddeld vermogen (optioneel, watt)</label><input id="dPower" type="number" min="0"><button class="action" onclick="addActivity()">Activiteit opslaan</button></div><div class="card"><b>CSV-import</b><p class="note">Kies een CSV-export uit Garmin Connect. Kolomnamen verschillen per export; controleer de resultaten na import.</p><input type="file" id="csv" accept=".csv,text/csv"><button class="secondary" onclick="importCSV()">CSV importeren</button></div><div class="card"><b>Lokale gegevens</b><p class="note">Activiteiten worden voorlopig alleen in deze browser opgeslagen. Maak regelmatig een export of back-up.</p><div class="row"><button class="secondary" onclick="exportData()">Export JSON</button><button class="secondary" onclick="resetData()">Wis lokale data</button></div></div></section>
+<section id="data" class="view"><section class="card" id="cloudAccount" style="border-color:#49624e">
+<div class="section" style="margin-top:0"><h2>COAST 555 Cloud Sync</h2><span class="pill" id="cloudState">NIET AANGEMELD</span></div>
+<p class="note">Meld je aan met hetzelfde account op iPhone en pc. Je activiteiten worden dan veilig in je eigen database opgeslagen.</p>
+<div id="cloudSignedOut">
+<label>E-mailadres</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="jouw@email.nl">
+<label>Wachtwoord</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Minimaal 8 tekens">
+<div class="row"><button class="action" id="cloudLogin" type="button">Inloggen</button><button class="secondary" id="cloudSignup" type="button">Account aanmaken</button></div>
+</div>
+<div id="cloudSignedIn" hidden><div class="note" id="cloudUser"></div><div class="row"><button class="action" id="cloudSync" type="button">Nu synchroniseren</button><button class="secondary" id="cloudLogout" type="button">Uitloggen</button></div></div>
+<p class="note" id="cloudMessage" aria-live="polite"></p>
+</section><div class="section"><h2>Activiteiten & gegevens</h2><small>DATA-INVOER</small></div><div class="card"><b>Handmatig toevoegen</b><label>Datum</label><input id="dDate" type="date"><label>Naam activiteit</label><input id="dName" value="Fietstraining"><label>Afstand (km)</label><input id="dKm" type="number" min="0" step=".1"><label>Duur (minuten)</label><input id="dMin" type="number" min="1"><label>Gemiddelde hartslag (optioneel)</label><input id="dHr" type="number" min="0"><label>Gemiddeld vermogen (optioneel, watt)</label><input id="dPower" type="number" min="0"><button class="action" onclick="addActivity()">Activiteit opslaan</button></div><div class="card"><b>CSV-import</b><p class="note">Kies een CSV-export uit Garmin Connect. Kolomnamen verschillen per export; controleer de resultaten na import.</p><input type="file" id="csv" accept=".csv,text/csv"><button class="secondary" onclick="importCSV()">CSV importeren</button></div><div class="card"><b>Lokale gegevens</b><p class="note">Activiteiten worden voorlopig alleen in deze browser opgeslagen. Maak regelmatig een export of back-up.</p><div class="row"><button class="secondary" onclick="exportData()">Export JSON</button><button class="secondary" onclick="resetData()">Wis lokale data</button></div></div></section>
 </main><nav class="tabs"><button class="active" data-view="dashboard" onclick="show('dashboard')"><span class="ico">⌂</span>Home</button><button data-view="training" onclick="show('training')"><span class="ico">◷</span>Training</button><button data-view="analysis" onclick="show('analysis')"><span class="ico">▥</span>Analyse</button><button data-view="health" onclick="show('health')"><span class="ico">♥</span>Herstel</button><button data-view="data" onclick="show('data')"><span class="ico">＋</span>Data</button></nav>
 <script>
 const eventDate=new Date('2027-06-12T00:00:00');let activities=[];try{activities=JSON.parse(localStorage.getItem('coast555_activities')||'[]')}catch(e){activities=[]}
@@ -54,4 +64,45 @@ document.getElementById('dDate').value=new Date().toISOString().slice(0,10);rend
 function weekLabel(i){if(i<4)return 'Basis';if(i<8)return 'Opbouw';if(i<12)return 'Duurvermogen';if(i<16)return 'Verstevigen';if(i<20)return 'Specifiek';if(i===20)return 'Piek';if(i===21)return 'Laatste lange blok';return 'Taper'}
 function weekDetail(i,h){const easy=[3,7,11,15,19,22,23].includes(i);const shares=[.17,.20,.29,.34];const mins=shares.map(x=>Math.round(h*x*60/5)*5);const focus=i<4?'Rustige basis, souplesse en gewenning.':i<8?'Duur rustig uitbreiden; korte blokken tempo als je fris bent.':i<12?'Meer aaneengesloten duur; voeding en drinken oefenen.':i<16?'Lange ritten stabiel uitvoeren en herstel bewaken.':i<20?'Wedstrijdspecifiek: lange inspanning, voeding en eventueel avond-/nachtgevoel oefenen.':i<22?'Piekbelasting gecontroleerd afronden; geen maximale tests.':'Vermoeidheid laten zakken, fris aan de start verschijnen.';const names=['DI · Indoor rustig','DO · Kwaliteit','ZA · Duur buiten','ZO · Lange duur'];const desc=easy?['Zone 1–2, soepel trappen.','Korte gecontroleerde tempo- of techniekblokken; niet forceren.','Rustige duur, voeding oefenen.','Rustige duur; stop bij oplopende vermoeidheid.']:['Zone 2, souplesse en rustige cadans.','Gecontroleerde intervallen: bijvoorbeeld 3 × 8 min stevig maar beheerst, met rustig herstel.','Zone 2 duur; vanaf 2 uur regelmatig eten en drinken.','Lange Zone 2 duur; gelijkmatig tempo en voeding volgens plan.' ];return '<p class="note"><b>Focus:</b> '+focus+'</p>'+names.map((n,j)=>'<div class="detailrow"><b>'+n+'</b><span>'+mins[j]+' min</span><p>'+desc[j]+'</p></div>').join('')+'<p class="note">'+(easy?'Herstelweek: houd de totale belasting bewust lager.':'Verdeling is een richtlijn; pas duur en intensiteit aan op herstel en beschikbare tijd.')+'</p>'}
 function toggleWeek(i){const el=document.getElementById('weekdetail'+i);const opening=el.hidden;document.querySelectorAll('.weekdetail').forEach(x=>x.hidden=true);el.hidden=!opening}
-</script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const SUPABASE_URL="https://yusuxeqbsukpkmkbvnhj.supabase.co";
+const SUPABASE_KEY="sb_publishable_Zd7XFbUfvaXe8WLSqha3xA";
+const cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const el=id=>document.getElementById(id);
+let cloudBusy=false;
+function cloudMessage(t){el('cloudMessage').textContent=t||''}
+function cloudUi(session){const yes=!!session;el('cloudSignedOut').hidden=yes;el('cloudSignedIn').hidden=!yes;el('cloudState').textContent=yes?'AANGEMELD':'NIET AANGEMELD';el('cloudUser').textContent=yes?'Ingelogd als '+session.user.email:''}
+function normalizeLocal(){let changed=false;activities=activities.map(a=>{if(!a.client_id){a.client_id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);changed=true}return a});if(changed)localStorage.setItem('coast555_activities',JSON.stringify(activities))}
+function toRow(a,userId){return {user_id:userId,client_id:a.client_id,activity_date:a.date||new Date().toISOString().slice(0,10),name:a.name||'Fietstraining',sport:a.sport||'cycling',distance_km:Number(a.km)||0,duration_seconds:Math.round((Number(a.minutes)||0)*60),avg_hr:Number(a.hr)||null,avg_power:Number(a.power)||null,source:a.source||'manual',external_id:a.external_id||null,notes:a.notes||null,extra:a.extra||{}}}
+function fromRow(r){return {client_id:r.client_id,date:r.activity_date,name:r.name,km:Number(r.distance_km)||0,minutes:(Number(r.duration_seconds)||0)/60,hr:Number(r.avg_hr)||0,power:Number(r.avg_power)||0,sport:r.sport||'cycling',source:r.source||'manual',external_id:r.external_id||null,notes:r.notes||'',extra:r.extra||{}}}
+async function syncCloud(){
+ if(cloudBusy)return;cloudBusy=true;el('cloudSync').disabled=true;cloudMessage('Synchroniseren…');
+ try{
+  normalizeLocal();
+  const {data:{session},error:se}=await cloudClient.auth.getSession();if(se)throw se;if(!session)throw new Error('Log eerst in.');
+  const {data:remote,error}=await cloudClient.from('activities').select('*').eq('user_id',session.user.id).order('activity_date',{ascending:false});if(error)throw error;
+  const remoteIds=new Set((remote||[]).map(r=>r.client_id));
+  const pending=activities.filter(a=>!remoteIds.has(a.client_id)).map(a=>toRow(a,session.user.id));
+  if(pending.length){const {error:upErr}=await cloudClient.from('activities').upsert(pending,{onConflict:'user_id,client_id'});if(upErr)throw upErr}
+  const {data:all,error:allErr}=await cloudClient.from('activities').select('*').eq('user_id',session.user.id).order('activity_date',{ascending:false});if(allErr)throw allErr;
+  const merged=(all||[]).map(fromRow);localStorage.setItem('coast555_activities',JSON.stringify(merged));activities=merged;render();
+  cloudMessage('Gesynchroniseerd: '+merged.length+' activiteiten in je cloudbibliotheek.');
+ }catch(e){cloudMessage('Synchronisatie niet gelukt: '+(e.message||e))}
+ finally{cloudBusy=false;if(el('cloudSync'))el('cloudSync').disabled=false}
+}
+async function saveCloudAware(){normalizeLocal();localStorage.setItem('coast555_activities',JSON.stringify(activities));render();const {data:{session}}=await cloudClient.auth.getSession();if(session)await syncCloud()}
+const originalAddActivity=window.addActivity;
+window.addActivity=function(){const km=+el('dKm').value,minutes=+el('dMin').value;if(!(km>0&&minutes>0)){alert('Vul afstand en duur in.');return}activities.push({client_id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:el('dDate').value||new Date().toISOString().slice(0,10),name:el('dName').value||'Fietstraining',km,minutes,hr:+el('dHr').value||0,power:+el('dPower').value||0,source:'manual'});saveCloudAware().then(()=>alert('Activiteit lokaal opgeslagen'+(el('cloudSignedIn').hidden?'. Log in om deze ook naar de cloud te synchroniseren.': ' en gesynchroniseerd.')))};
+window.importCSV=window.importCSV; // CSV import remains local until the next sync.
+el('cloudLogin').addEventListener('click',async()=>{cloudMessage('Inloggen…');const {data,error}=await cloudClient.auth.signInWithPassword({email:el('cloudEmail').value.trim(),password:el('cloudPassword').value});if(error){cloudMessage(error.message);return}cloudUi(data.session);await syncCloud()});
+el('cloudSignup').addEventListener('click',async()=>{cloudMessage('Account aanmaken…');const {data,error}=await cloudClient.auth.signUp({email:el('cloudEmail').value.trim(),password:el('cloudPassword').value,options:{emailRedirectTo:location.origin+location.pathname}});if(error){cloudMessage(error.message);return}if(data.session){cloudUi(data.session);await syncCloud()}else cloudMessage('Account aangemaakt. Controleer je e-mail en bevestig je adres. Log daarna hier in.')});
+el('cloudSync').addEventListener('click',syncCloud);
+el('cloudLogout').addEventListener('click',async()=>{const {error}=await cloudClient.auth.signOut();if(error){cloudMessage(error.message);return}cloudUi(null);cloudMessage('Uitgelogd. Lokale gegevens blijven op dit apparaat staan.')});
+cloudClient.auth.getSession().then(async({data,error})=>{if(error){cloudMessage(error.message);return}cloudUi(data.session);if(data.session)await syncCloud()});
+cloudClient.auth.onAuthStateChange((event,session)=>{cloudUi(session)});
+window.addEventListener('online',()=>cloudClient.auth.getSession().then(({data})=>{if(data.session)syncCloud()}));
+})();
+</script>
+</body></html>
