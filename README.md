@@ -1,4 +1,4 @@
-# COAST 555 v0.13
+# COAST 555 v0.14
 
 Persoonlijke trainingsstatus-app (PWA) voor de Coast to Coast Challenge: 555 km op 12 juni 2027.
 
