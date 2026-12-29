@@ -1,4 +1,4 @@
-# COAST 555 v0.1
+# COAST 555 v0.9
 
 Mobiele PWA-basis voor de persoonlijke voorbereiding op de Coast to Coast Challenge (555 km).
 
@@ -16,7 +16,7 @@ GitHub repository: https://github.com/ecknest-jpg/coast-555
 Ga naar Settings → Pages → Deploy from a branch → main → /(root).
 
 ## Belangrijk
-Garmin Connect is nog niet gekoppeld. Plaats nooit Garmin-wachtwoorden, API-sleutels of access tokens in deze publieke repository. Een echte Garmin-integratie vereist een beveiligde backend en passende API-toegang. De huidige CSV-import is experimenteel en de coachmeldingen zijn geen gevalideerde trainings- of medische adviezen.
+De Garmin-koppeling staat klaar maar is nog niet met echte gegevens getest; zie [de installatiestappen](docs/GARMIN-INSTALLEREN.md). Plaats nooit Garmin-wachtwoorden, API-sleutels of access tokens in deze publieke repository. De huidige CSV-import is experimenteel en de coachmeldingen zijn geen gevalideerde trainings- of medische adviezen.
 
 ## Volgende stappen
 1. GitHub Pages publiceren en mobiel testen.
