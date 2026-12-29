@@ -26,6 +26,9 @@ Staan er accounts tussen die je niet kent? Die krijgen geen toegang tot je Garmi
 
 Laat de instelling **Verify JWT** aan staan als je die ziet.
 
+### Later een nieuwe versie plaatsen
+Als de code van de functie is veranderd, open je `garmin-sync` in Supabase, kies je **Code**, vervang je alles door de nieuwe code en klik je weer op **Deploy**. De geheimen hoef je niet opnieuw in te vullen.
+
 ## 4. Bekijk eerst, sla daarna pas op
 1. Open [de app](https://ecknest-jpg.github.io/coast-555/), ga naar **Data** en log in.
 2. Klik op **Bekijk laatste 10**. Er wordt nog niets opgeslagen.
@@ -43,3 +46,6 @@ Laat de instelling **Verify JWT** aan staan als je die ziet.
 | Garmin accepteert de sleutel niet | Maak in Garmin Connect een nieuwe sleutel en vervang `GARMIN_PERSONAL_API_KEY` in Supabase. |
 
 Bij een andere melding: stuur de tekst van de melding door, zonder sleutels.
+
+## Details per activiteit
+Tik bij **Analyse** op de naam van een Garmin-activiteit. Je ziet dan cijfers, route, grafieken, zones en rondes, voor zover ze zijn opgenomen. De Personal API van Garmin geeft weer, gekoppelde fiets en schoenen en segmenten niet door.

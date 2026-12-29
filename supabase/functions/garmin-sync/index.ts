@@ -9,14 +9,22 @@
 // Opslaan gebeurt met de rechten van de ingelogde gebruiker (Row Level Security); de
 // service-role sleutel is niet nodig.
 //
-// Verzoek: POST { "preview": true|false, "limit": 1-100 }. Bij preview wordt niets opgeslagen.
+// Verzoeken (POST):
+//   { "preview": true|false, "limit": 1-100 }  activiteiten ophalen; bij preview wordt niets opgeslagen
+//   { "activityId": "123" }                    alle details van één activiteit, zonder iets op te slaan
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { encodeBase64 } from "jsr:@std/encoding@1/base64";
 
 const APP_ORIGIN = "https://ecknest-jpg.github.io";
 // Zelfde adressen als Garmins eigen client: github.com/garmin/connect-personal-api-python
 const GARMIN_BASE = "https://personal.connectapi.garmin.com";
 const TOKEN_PATH = "/personalapitoken-service/personal-api/personal-api-key/token";
 const ACTIVITIES_PATH = "/activitylist-service/activities/search/activities";
+const ACTIVITY_PATH = "/activity-service/activity/";
+const DOWNLOAD_PATH = "/download-service/files/activity/";
+const ZONES_PATH = "/biometric-service/heartRateZones/v2";
+// Zelfde markering als in cloud.js.
+const DELETED = "__verwijderd__";
 const TIMEOUT_MS = 30_000;
 
 const cors = {
@@ -167,6 +175,39 @@ const garminProblem = (step: string, status: number): Response => {
   return json({ error: `${hint} (${step}, code ${status})` }, 502);
 };
 
+type Fetcher = (path: string, accept?: string) => Promise<Response>;
+
+// Serienummers van apparaten en accountgegevens gaan niet mee naar de browser.
+const details = async (id: string, garmin: Fetcher): Promise<Response> => {
+  const [activity, workouts, zones, file] = await Promise.all([
+    garmin(ACTIVITY_PATH + id),
+    garmin(`${ACTIVITY_PATH}${id}/workouts`).catch(() => null),
+    garmin(ZONES_PATH).catch(() => null),
+    garmin(DOWNLOAD_PATH + id, "application/zip, application/octet-stream").catch(() => null),
+  ]);
+  if (activity.status === 404) return json({ error: "Deze activiteit staat niet meer in Garmin Connect." }, 404);
+  if (!activity.ok) return garminProblem("details ophalen", activity.status);
+  const optional = async (res: Response | null) => {
+    const value = res?.ok ? await res.json().catch(() => null) : null;
+    return Array.isArray(value) ? value : [];
+  };
+  const a = await activity.json();
+  const sensors = Array.isArray(a?.metadataDTO?.sensors) ? a.metadataDTO.sensors : [];
+  if (file && !file.ok) console.error(`Garmin bestand ophalen: HTTP ${file.status}`);
+  return json({
+    summary: a?.summaryDTO ?? {},
+    description: a?.description ?? null,
+    location: a?.locationName ?? null,
+    eventType: a?.eventTypeDTO?.typeKey ?? null,
+    personalRecord: a?.metadataDTO?.personalRecord === true,
+    sensors: sensors.map((s: Garmin) => [s.manufacturer, s.productName ?? s.antplusDeviceType ?? s.bleDeviceType].filter(Boolean).join(" "))
+      .filter(Boolean),
+    workouts: await optional(workouts),
+    heartRateZones: await optional(zones),
+    file: file?.ok ? encodeBase64(await file.arrayBuffer()) : null,
+  });
+};
+
 const publicKey = (): string | undefined => {
   try {
     const key = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}").default;
@@ -204,6 +245,10 @@ const handle = async (req: Request): Promise<Response> => {
     if (!garminKey) return json({ error: "GARMIN_PERSONAL_API_KEY is nog niet ingesteld in Supabase." }, 500);
 
     const options = await req.json().catch(() => null);
+    const activityId = options?.activityId === undefined ? null : String(options.activityId);
+    if (activityId !== null && !/^[1-9]\d{0,18}$/.test(activityId)) {
+      return json({ error: "Ongeldig activiteitnummer." }, 400);
+    }
     // Alleen een uitdrukkelijke preview:false slaat op.
     const preview = options?.preview !== false;
     const limit = Math.min(100, Math.max(1, Math.trunc(asNumber(options?.limit) ?? 10)));
@@ -217,10 +262,14 @@ const handle = async (req: Request): Promise<Response> => {
     const token = (await tokenResponse.text()).trim();
     if (!token) return json({ error: "Garmin gaf geen toegang terug." }, 502);
 
-    const activityResponse = await fetch(`${GARMIN_BASE}${ACTIVITIES_PATH}?start=0&limit=${limit}`, {
-      headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
+    const garmin: Fetcher = (path, accept = "application/json") =>
+      fetch(GARMIN_BASE + path, {
+        headers: { Accept: accept, Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+    if (activityId !== null) return await details(activityId, garmin);
+
+    const activityResponse = await garmin(`${ACTIVITIES_PATH}?start=0&limit=${limit}`);
     if (!activityResponse.ok) return garminProblem("activiteiten ophalen", activityResponse.status);
     const records = await activityResponse.json();
     if (!Array.isArray(records)) {
@@ -237,9 +286,10 @@ const handle = async (req: Request): Promise<Response> => {
     const rows = [...byId.values()].sort((a, b) => b.activity_date.localeCompare(a.activity_date));
 
     let stored: Stored[] = [];
+    let deleted = new Set<string>();
     if (rows.length) {
       const { data, error } = await db.from("activities")
-        .select("client_id,activity_date,sport,distance_km,duration_seconds,extra")
+        .select("client_id,activity_date,sport,distance_km,duration_seconds,extra,notes")
         .eq("user_id", user.id)
         .gte("activity_date", rows[rows.length - 1].activity_date)
         .lte("activity_date", rows[0].activity_date);
@@ -248,6 +298,7 @@ const handle = async (req: Request): Promise<Response> => {
         return json({ error: "Je COAST 555-bibliotheek kon niet worden gelezen. Er is niets opgeslagen." }, 500);
       }
       stored = data ?? [];
+      deleted = new Set((data ?? []).filter((s) => s.notes === DELETED).map((s) => s.client_id));
     }
 
     if (!preview && rows.length) {
@@ -274,7 +325,9 @@ const handle = async (req: Request): Promise<Response> => {
         hr: row.avg_hr,
         power: row.avg_power,
         alreadyStored: known.has(row.client_id),
-        possibleDuplicate: [...stored, ...rows].some((other) => looksSame(row, other)),
+        deleted: deleted.has(row.client_id),
+        possibleDuplicate: !deleted.has(row.client_id) &&
+          [...stored, ...rows].some((other) => !deleted.has(other.client_id) && looksSame(row, other)),
       })),
     });
   } catch (error) {

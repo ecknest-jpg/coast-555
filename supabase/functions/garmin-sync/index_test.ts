@@ -18,6 +18,12 @@ let garmin: unknown = [];
 let stored: unknown[] = [];
 let tokenStatus = 200;
 let tokenThrows = false;
+let fileStatus = 200;
+let activityStatus = 200;
+const activity = {
+  summaryDTO: { averageHR: 120 }, locationName: "Gorinchem", userProfileId: 99,
+  metadataDTO: { sensors: [{ manufacturer: "GARMIN", productName: "HRM", serialNumber: 12345 }], userInfoDto: { fullname: "Naam" } },
+};
 
 globalThis.fetch = async (input, init) => {
   const req = new Request(input as Request, init);
@@ -28,6 +34,9 @@ globalThis.fetch = async (input, init) => {
     if (tokenThrows) throw new TypeError(`fout met ${KEY}`);
     return new Response("jwt-token\n", { status: tokenStatus });
   }
+  if (req.url.includes("/workouts") || req.url.includes("heartRateZones")) return reply([]);
+  if (req.url.includes("/download-service/")) return new Response(new Uint8Array([80, 75, 3, 4]), { status: fileStatus });
+  if (req.url.includes("/activity-service/activity/")) return reply(activity, activityStatus);
   if (req.url.includes("/activitylist-service/")) return reply(garmin);
   if (req.url.includes("/rest/v1/activities")) return req.method === "GET" ? reply(stored) : new Response(null, { status: 201 });
   throw new Error("Onverwacht adres " + req.url);
@@ -56,7 +65,7 @@ const test = (name: string, fn: () => Promise<void>) =>
     Deno.env.delete("SUPABASE_PUBLISHABLE_KEYS");
     Deno.env.set("COAST_OWNER_USER_ID", OWNER);
     Deno.env.set("GARMIN_PERSONAL_API_KEY", KEY);
-    userId = OWNER; garmin = [ride()]; stored = []; tokenStatus = 200; tokenThrows = false;
+    userId = OWNER; garmin = [ride()]; stored = []; tokenStatus = 200; tokenThrows = false; fileStatus = 200; activityStatus = 200;
     await fn();
   } });
 
@@ -163,4 +172,33 @@ test("foutmeldingen lekken de sleutel niet en slaan niets op", async () => {
 test("alleen de eigen website krijgt toestemming van de browser", async () => {
   const res = await handler(new Request("https://x.test", { method: "OPTIONS" }));
   assertEquals(res.headers.get("access-control-allow-origin"), "https://ecknest-jpg.github.io");
+});
+
+test("details van één activiteit, zonder serienummers, accountgegevens of opslaan", async () => {
+  const r = await run({ activityId: "123" });
+  assertEquals([r.status, writes().length, r.data.summary.averageHR, r.data.location, r.data.sensors, r.data.file],
+    [200, 0, 120, "Gorinchem", ["GARMIN HRM"], "UEsDBA=="]);
+  assert(!/12345|Naam|"99"/.test(r.text));
+});
+
+test("details zonder origineel bestand blijven bruikbaar", async () => {
+  fileStatus = 404;
+  const r = await run({ activityId: "123" });
+  assertEquals([r.status, r.data.file, r.data.summary.averageHR], [200, null, 120]);
+  activityStatus = 404;
+  assertEquals((await run({ activityId: "123" })).status, 404);
+});
+
+test("details: alleen cijfers als nummer en alleen voor de eigenaar", async () => {
+  for (const activityId of ["../x", "1/2", "", "0", null, "1?a=b"]) {
+    assertEquals([(await run({ activityId })).status, garminCalls().length], [400, 0]);
+  }
+  userId = OTHER;
+  assertEquals([(await run({ activityId: "123" })).status, garminCalls().length], [403, 0]);
+});
+
+test("verwijderde activiteiten geven geen dubbelmelding", async () => {
+  stored = [{ client_id: "oud", activity_date: "2026-12-27", sport: "cycling", distance_km: 60, duration_seconds: 7200, extra: {}, notes: "__verwijderd__" }];
+  const r = await run();
+  assertEquals([r.data.activities[0].possibleDuplicate, "notes" in savedRows()[0]], [false, false]);
 });
