@@ -1,6 +1,6 @@
 # Garmin Fenix 8 – COAST 555 integration
 
-Status: design/preparation only. No Garmin connection is active yet.
+Status: activity import is implemented in `supabase/functions/garmin-sync` but not yet deployed or tested with real data. Install steps (Dutch): [GARMIN-INSTALLEREN.md](GARMIN-INSTALLEREN.md). Health data is still design only.
 
 ## Supported personal integration
 
