@@ -1,5 +1,5 @@
-const CACHE='coast555-v0.10';
-const FILES=['./','./index.html','./dashboard.html','./rides.js','./manifest.webmanifest'];
+const CACHE='coast555-v0.11';
+const FILES=['./','./index.html','./dashboard.html','./rides.js','./cloud.js','./manifest.webmanifest'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('coast555-')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;event.respondWith((async()=>{const url=new URL(event.request.url);if(url.origin===self.location.origin&&(url.pathname.endsWith('.html')||url.pathname.endsWith('/'))){try{const response=await fetch(event.request);const cache=await caches.open(CACHE);cache.put(event.request,response.clone());return response}catch(error){return (await caches.match(event.request))||Response.error()}}return (await caches.match(event.request))||fetch(event.request)})())});

@@ -1,4 +1,4 @@
-# COAST 555 v0.10
+# COAST 555 v0.11
 
 Mobiele PWA-basis voor de persoonlijke voorbereiding op de Coast to Coast Challenge (555 km).
 
