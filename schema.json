@@ -1,6 +1,6 @@
 {
-"version": "concept-1",
-"draft": true,
+"version": "2",
+"draft": false,
 "event": {"name": "Coast to Coast Challenge", "date": "2027-06-12", "km": 555, "hours": 26},
 "kinds": {
   "rustig": {"title": "Rustige rit", "how": "Binnen of buiten, soepel trappen.", "feel": "Je kunt in hele zinnen praten."},
@@ -12,111 +12,111 @@
   "tocht": {"title": "Coast to Coast Challenge", "how": "Van Zoutkamp naar Zoutelande. Start tussen 11.00 en 13.00 uur.", "feel": "Begin bewust te rustig en eet direct."}
 },
 "weeks": [
-  {"week": 1, "start": "2026-12-28", "focus": "Ritme vinden", "trainings": [
-    {"date": "2026-12-29", "kind": "rustig", "minutes": 60},
-    {"date": "2026-12-31", "kind": "stevig8", "minutes": 60},
-    {"date": "2027-01-02", "kind": "lang", "minutes": 150, "km": 60},
-    {"date": "2027-01-03", "kind": "herstel", "minutes": 90}
+  {"week": 1, "start": "2026-12-28", "focus": "Rustig beginnen", "trainings": [
+    {"date": "2026-12-29", "kind": "rustig", "minutes": 45},
+    {"date": "2026-12-31", "kind": "rustig", "minutes": 45},
+    {"date": "2027-01-02", "kind": "lang", "minutes": 75, "km": 30},
+    {"date": "2027-01-03", "kind": "herstel", "minutes": 30}
   ]},
-  {"week": 2, "start": "2027-01-04", "focus": "Elk half uur iets eten", "trainings": [
-    {"date": "2027-01-05", "kind": "rustig", "minutes": 60},
-    {"date": "2027-01-07", "kind": "stevig8", "minutes": 60},
-    {"date": "2027-01-09", "kind": "lang", "minutes": 180, "km": 75},
-    {"date": "2027-01-10", "kind": "herstel", "minutes": 90}
+  {"week": 2, "start": "2027-01-04", "focus": "Ritme vinden", "trainings": [
+    {"date": "2027-01-05", "kind": "rustig", "minutes": 45},
+    {"date": "2027-01-07", "kind": "rustig", "minutes": 45},
+    {"date": "2027-01-09", "kind": "lang", "minutes": 90, "km": 35},
+    {"date": "2027-01-10", "kind": "herstel", "minutes": 45}
   ]},
   {"week": 3, "start": "2027-01-11", "focus": "Rustig blijven rijden", "trainings": [
-    {"date": "2027-01-12", "kind": "rustig", "minutes": 60},
-    {"date": "2027-01-14", "kind": "stevig8", "minutes": 75},
-    {"date": "2027-01-16", "kind": "lang", "minutes": 195, "km": 80},
-    {"date": "2027-01-17", "kind": "herstel", "minutes": 90}
+    {"date": "2027-01-12", "kind": "rustig", "minutes": 45},
+    {"date": "2027-01-14", "kind": "rustig", "minutes": 60},
+    {"date": "2027-01-16", "kind": "lang", "minutes": 105, "km": 45},
+    {"date": "2027-01-17", "kind": "herstel", "minutes": 45}
   ]},
   {"week": 4, "start": "2027-01-18", "focus": "Rustweek", "rest": true, "trainings": [
-    {"date": "2027-01-19", "kind": "rustig", "minutes": 60},
-    {"date": "2027-01-21", "kind": "rustig", "minutes": 45},
-    {"date": "2027-01-23", "kind": "lang", "minutes": 120, "km": 50},
-    {"date": "2027-01-24", "kind": "herstel", "minutes": 75}
+    {"date": "2027-01-19", "kind": "rustig", "minutes": 45},
+    {"date": "2027-01-21", "kind": "rustig", "minutes": 30},
+    {"date": "2027-01-23", "kind": "lang", "minutes": 75, "km": 30},
+    {"date": "2027-01-24", "kind": "herstel", "minutes": 30}
   ]},
-  {"week": 5, "start": "2027-01-25", "focus": "Donderdag: test van 20 minuten", "trainings": [
-    {"date": "2027-01-26", "kind": "rustig", "minutes": 75},
-    {"date": "2027-01-28", "kind": "test", "minutes": 75},
-    {"date": "2027-01-30", "kind": "lang", "minutes": 210, "km": 85},
-    {"date": "2027-01-31", "kind": "herstel", "minutes": 90}
+  {"week": 5, "start": "2027-01-25", "focus": "Donderdag: eerste stevige training", "trainings": [
+    {"date": "2027-01-26", "kind": "rustig", "minutes": 60},
+    {"date": "2027-01-28", "kind": "stevig8", "minutes": 60},
+    {"date": "2027-01-30", "kind": "lang", "minutes": 135, "km": 55},
+    {"date": "2027-01-31", "kind": "herstel", "minutes": 45}
   ]},
-  {"week": 6, "start": "2027-02-01", "focus": "Eerste 100 km", "trainings": [
-    {"date": "2027-02-02", "kind": "rustig", "minutes": 75},
-    {"date": "2027-02-04", "kind": "stevig8", "minutes": 75},
-    {"date": "2027-02-06", "kind": "lang", "minutes": 240, "km": 100, "milestone": true},
-    {"date": "2027-02-07", "kind": "herstel", "minutes": 90}
+  {"week": 6, "start": "2027-02-01", "focus": "Elk half uur iets eten", "trainings": [
+    {"date": "2027-02-02", "kind": "rustig", "minutes": 60},
+    {"date": "2027-02-04", "kind": "stevig8", "minutes": 60},
+    {"date": "2027-02-06", "kind": "lang", "minutes": 165, "km": 70},
+    {"date": "2027-02-07", "kind": "herstel", "minutes": 60}
   ]},
   {"week": 7, "start": "2027-02-08", "focus": "Zadel en houding controleren", "trainings": [
-    {"date": "2027-02-09", "kind": "rustig", "minutes": 75},
-    {"date": "2027-02-11", "kind": "stevig8", "minutes": 75},
-    {"date": "2027-02-13", "kind": "lang", "minutes": 270, "km": 110},
-    {"date": "2027-02-14", "kind": "herstel", "minutes": 90}
+    {"date": "2027-02-09", "kind": "rustig", "minutes": 60},
+    {"date": "2027-02-11", "kind": "stevig8", "minutes": 60},
+    {"date": "2027-02-13", "kind": "lang", "minutes": 195, "km": 80},
+    {"date": "2027-02-14", "kind": "herstel", "minutes": 75}
   ]},
   {"week": 8, "start": "2027-02-15", "focus": "Rustweek", "rest": true, "trainings": [
-    {"date": "2027-02-16", "kind": "rustig", "minutes": 60},
-    {"date": "2027-02-18", "kind": "rustig", "minutes": 60},
-    {"date": "2027-02-20", "kind": "lang", "minutes": 150, "km": 60},
-    {"date": "2027-02-21", "kind": "herstel", "minutes": 90}
+    {"date": "2027-02-16", "kind": "rustig", "minutes": 45},
+    {"date": "2027-02-18", "kind": "rustig", "minutes": 45},
+    {"date": "2027-02-20", "kind": "lang", "minutes": 120, "km": 50},
+    {"date": "2027-02-21", "kind": "herstel", "minutes": 60}
   ]},
-  {"week": 9, "start": "2027-02-22", "focus": "Meer eten per uur", "trainings": [
-    {"date": "2027-02-23", "kind": "rustig", "minutes": 75},
-    {"date": "2027-02-25", "kind": "stevig12", "minutes": 75},
-    {"date": "2027-02-27", "kind": "lang", "minutes": 300, "km": 125},
-    {"date": "2027-02-28", "kind": "herstel", "minutes": 90}
+  {"week": 9, "start": "2027-02-22", "focus": "Eerste 100 km, donderdag test van 20 minuten", "trainings": [
+    {"date": "2027-02-23", "kind": "rustig", "minutes": 60},
+    {"date": "2027-02-25", "kind": "test", "minutes": 60},
+    {"date": "2027-02-27", "kind": "lang", "minutes": 240, "km": 100, "milestone": true},
+    {"date": "2027-02-28", "kind": "herstel", "minutes": 75}
   ]},
-  {"week": 10, "start": "2027-03-01", "focus": "Korte stops oefenen", "trainings": [
+  {"week": 10, "start": "2027-03-01", "focus": "Meer eten per uur", "trainings": [
     {"date": "2027-03-02", "kind": "rustig", "minutes": 75},
     {"date": "2027-03-04", "kind": "stevig12", "minutes": 75},
-    {"date": "2027-03-06", "kind": "lang", "minutes": 330, "km": 135},
-    {"date": "2027-03-07", "kind": "herstel", "minutes": 90}
+    {"date": "2027-03-06", "kind": "lang", "minutes": 285, "km": 120},
+    {"date": "2027-03-07", "kind": "herstel", "minutes": 75}
   ]},
-  {"week": 11, "start": "2027-03-08", "focus": "150 km", "trainings": [
+  {"week": 11, "start": "2027-03-08", "focus": "Korte stops oefenen", "trainings": [
     {"date": "2027-03-09", "kind": "rustig", "minutes": 75},
     {"date": "2027-03-11", "kind": "stevig12", "minutes": 75},
-    {"date": "2027-03-13", "kind": "lang", "minutes": 360, "km": 150, "milestone": true},
-    {"date": "2027-03-14", "kind": "herstel", "minutes": 90}
+    {"date": "2027-03-13", "kind": "lang", "minutes": 330, "km": 135},
+    {"date": "2027-03-14", "kind": "herstel", "minutes": 75}
   ]},
   {"week": 12, "start": "2027-03-15", "focus": "Rustweek", "rest": true, "trainings": [
     {"date": "2027-03-16", "kind": "rustig", "minutes": 60},
     {"date": "2027-03-18", "kind": "rustig", "minutes": 60},
     {"date": "2027-03-20", "kind": "lang", "minutes": 180, "km": 75},
-    {"date": "2027-03-21", "kind": "herstel", "minutes": 90}
+    {"date": "2027-03-21", "kind": "herstel", "minutes": 60}
   ]},
-  {"week": 13, "start": "2027-03-22", "focus": "200 km in het paasweekend", "trainings": [
+  {"week": 13, "start": "2027-03-22", "focus": "160 km in het paasweekend", "trainings": [
     {"date": "2027-03-23", "kind": "rustig", "minutes": 60},
     {"date": "2027-03-25", "kind": "stevig12", "minutes": 60},
-    {"date": "2027-03-27", "kind": "lang", "minutes": 480, "km": 200, "milestone": true}
+    {"date": "2027-03-27", "kind": "lang", "minutes": 390, "km": 160, "milestone": true},
+    {"date": "2027-03-28", "kind": "herstel", "minutes": 45}
   ]},
   {"week": 14, "start": "2027-03-29", "focus": "Fiets voor de tocht kiezen", "trainings": [
     {"date": "2027-03-30", "kind": "rustig", "minutes": 75},
     {"date": "2027-04-01", "kind": "stevig12", "minutes": 75},
     {"date": "2027-04-03", "kind": "lang", "minutes": 240, "km": 100},
-    {"date": "2027-04-04", "kind": "herstel", "minutes": 120}
+    {"date": "2027-04-04", "kind": "herstel", "minutes": 90}
   ]},
-  {"week": 15, "start": "2027-04-05", "focus": "Eerste nachtrit", "trainings": [
-    {"date": "2027-04-06", "kind": "rustig", "minutes": 75},
-    {"date": "2027-04-08", "kind": "stevig12", "minutes": 75},
-    {"date": "2027-04-10", "kind": "lang", "minutes": 240, "km": 100, "note": "Start om 20.00 uur. Dit is je eerste nachtrit."},
-    {"date": "2027-04-11", "kind": "herstel", "minutes": 180, "note": "Pas rijden nadat je hebt uitgeslapen."}
+  {"week": 15, "start": "2027-04-05", "focus": "200 km, eind in het donker", "trainings": [
+    {"date": "2027-04-06", "kind": "rustig", "minutes": 60},
+    {"date": "2027-04-08", "kind": "stevig12", "minutes": 60},
+    {"date": "2027-04-10", "kind": "lang", "minutes": 480, "km": 200, "note": "Start om 14.00 uur. Je eindigt in het donker.", "milestone": true}
   ]},
   {"week": 16, "start": "2027-04-12", "focus": "Rustweek", "rest": true, "trainings": [
     {"date": "2027-04-13", "kind": "rustig", "minutes": 60},
     {"date": "2027-04-15", "kind": "rustig", "minutes": 60},
     {"date": "2027-04-17", "kind": "lang", "minutes": 180, "km": 75},
-    {"date": "2027-04-18", "kind": "herstel", "minutes": 90}
+    {"date": "2027-04-18", "kind": "herstel", "minutes": 60}
   ]},
-  {"week": 17, "start": "2027-04-19", "focus": "250 km, eind in het donker", "trainings": [
+  {"week": 17, "start": "2027-04-19", "focus": "250 km, tot in de nacht", "trainings": [
     {"date": "2027-04-20", "kind": "rustig", "minutes": 60},
     {"date": "2027-04-22", "kind": "stevig12", "minutes": 60},
-    {"date": "2027-04-24", "kind": "lang", "minutes": 600, "km": 250, "note": "Start om 12.00 uur. Je eindigt in het donker.", "milestone": true}
+    {"date": "2027-04-24", "kind": "lang", "minutes": 600, "km": 250, "note": "Start om 14.00 uur. Je bent rond 01.00 uur klaar.", "milestone": true}
   ]},
   {"week": 18, "start": "2027-04-26", "focus": "Herstellen, dan weer oppakken", "trainings": [
     {"date": "2027-04-27", "kind": "rustig", "minutes": 60},
-    {"date": "2027-04-29", "kind": "stevig12", "minutes": 75},
+    {"date": "2027-04-29", "kind": "rustig", "minutes": 60},
     {"date": "2027-05-01", "kind": "lang", "minutes": 240, "km": 100},
-    {"date": "2027-05-02", "kind": "herstel", "minutes": 120}
+    {"date": "2027-05-02", "kind": "herstel", "minutes": 90}
   ]},
   {"week": 19, "start": "2027-05-03", "focus": "Rustweek", "rest": true, "trainings": [
     {"date": "2027-05-04", "kind": "rustig", "minutes": 60},
@@ -127,7 +127,7 @@
   {"week": 20, "start": "2027-05-10", "focus": "350 km door de nacht", "trainings": [
     {"date": "2027-05-11", "kind": "rustig", "minutes": 60},
     {"date": "2027-05-13", "kind": "rustig", "minutes": 45},
-    {"date": "2027-05-15", "kind": "lang", "minutes": 840, "km": 350, "note": "Start om 12.00 uur en rijd door de nacht.", "milestone": true}
+    {"date": "2027-05-15", "kind": "lang", "minutes": 840, "km": 350, "note": "Start om 12.00 uur. Dit is je nachtrit: je rijdt door het donker.", "milestone": true}
   ]},
   {"week": 21, "start": "2027-05-17", "focus": "Herstelweek", "rest": true, "trainings": [
     {"date": "2027-05-20", "kind": "rustig", "minutes": 60},

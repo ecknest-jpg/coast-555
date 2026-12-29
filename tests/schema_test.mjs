@@ -19,8 +19,8 @@ test('trainingsdag, rustdag en volgende training',()=>{
  assert.equal(Schema.status(schema,'2027-01-03').next.date,'2027-01-05'); // over de weekgrens
 });
 test('mijlpaal telt op de dag zelf nog mee en daarna de volgende',()=>{
- assert.equal(Schema.status(schema,'2027-02-06').milestone.km,100);
- assert.equal(Schema.status(schema,'2027-02-07').milestone.km,150);
+ assert.equal(Schema.status(schema,'2027-02-27').milestone.km,100);
+ assert.equal(Schema.status(schema,'2027-02-28').milestone.km,160);
 });
 test('na de tocht is er geen training of week meer',()=>{
  const s=Schema.status(schema,'2027-06-20');

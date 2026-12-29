@@ -17,7 +17,7 @@ dialog.detail{width:min(760px,100%);max-width:100%;height:100%;max-height:100%;m
 .day{text-transform:uppercase;font-size:13px}.focus{margin:0}.workout.past{opacity:.5}.workout.now .day{background:var(--lime);color:#152019}.workout:last-child{border-bottom:0}.workout .tag{text-align:right}
 summary{cursor:pointer}details.card>summary{font-weight:700}details.card[open]>summary{margin-bottom:12px}#weeks .weekrow{gap:12px;border:0;list-style:none}#weeks summary::-webkit-details-marker{display:none}#weeks details[open]>summary{color:var(--lime)}.note a{color:var(--blue)}
 </style></head><body>
-<header><div><div class="brand">COAST 555</div><div class="sub">JOUW TRAININGSSTATUS</div></div><div style="display:flex;align-items:center;gap:7px"><div class="version">V0.13</div></div></div></header>
+<header><div><div class="brand">COAST 555</div><div class="sub">JOUW TRAININGSSTATUS</div></div><div style="display:flex;align-items:center;gap:7px"><div class="version">V0.14</div></div></div></header>
 <main>
 <section id="today" class="view active">
 <div class="hero countdown"><div class="count" id="days">…</div><div id="daysLabel"></div><div class="muted" id="eventLine"></div></div>
@@ -25,7 +25,7 @@ summary{cursor:pointer}details.card>summary{font-weight:700}details.card[open]>s
 <div id="weekCard"></div>
 <p class="note" id="milestone"></p>
 </section>
-<section id="schedule" class="view"><div class="section"><h2>Schema tot 12 juni</h2></div><p class="note" id="draftNote" hidden>Dit is een concept dat jij nog niet hebt goedgekeurd. Pas de belasting aan als je moe bent of klachten hebt. Geen medisch advies.</p><div class="card" id="weeks"></div></section>
+<section id="schedule" class="view"><div class="section"><h2>Schema tot 12 juni</h2></div><p class="note"><span id="draftNote" hidden>Dit is een concept dat jij nog niet hebt goedgekeurd. </span>Pas de belasting aan als je moe bent of klachten hebt. Geen medisch advies.</p><div class="card" id="weeks"></div></section>
 <section id="data" class="view"><section class="card" id="cloudAccount">
 <div class="section" style="margin-top:0"><h2>COAST 555 Cloud Sync</h2><span class="pill" id="cloudState">NIET AANGEMELD</span></div>
 <p class="note">Meld je aan met hetzelfde account op iPhone en pc. Je activiteiten worden dan veilig in je eigen database opgeslagen.</p>
