@@ -30,7 +30,7 @@ Laat de instelling **Verify JWT** aan staan als je die ziet.
 1. Open [de app](https://ecknest-jpg.github.io/coast-555/), ga naar **Data** en log in.
 2. Klik op **Bekijk laatste 10**. Er wordt nog niets opgeslagen.
 3. Vergelijk een buitenrit op de Aeroad, een rit op de Endurace en een indoortraining met Garmin Connect: datum, afstand, duur, hartslag en vermogen. Bij de Endurace hoort "geen vermogen" te staan.
-4. Staat ergens "mogelijk dubbel"? Sla dan nog niet op. Die rit heb je waarschijnlijk al met de hand of via CSV ingevoerd en zou twee keer meetellen.
+4. Staat ergens "mogelijk dubbel"? Die rit staat er waarschijnlijk al, bijvoorbeeld door invoer met de hand. Na het opslaan telt alleen de Garmin-rit mee; er wordt niets verwijderd.
 5. Klopt alles? Klik dan op **Laatste 100 opslaan**.
 
 ## Als het niet lukt
